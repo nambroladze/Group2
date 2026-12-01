@@ -13,6 +13,20 @@ function App() {
     console.log(selectedTopic);
   }
 
+  let tabContent = <p>PLease Choose A Topic...</p>;
+
+  if (selectedTopic) {
+    tabContent = (
+      <div id="tab-content">
+        <h3>{EXAMPLES[selectedTopic].title}</h3>
+        <p>{EXAMPLES[selectedTopic].description}</p>
+        <pre>
+          <code>{EXAMPLES[selectedTopic].code}</code>
+        </pre>
+      </div>
+    );
+  }
+
   return (
     <div>
       <Header />
@@ -37,16 +51,7 @@ function App() {
             <TabButton onSelect={() => handleClick("state")}>State</TabButton>
           </menu>
         </section>
-
-        <p>PLease Choose A Topic...</p>
-
-        <div id="tab-content">
-          <h3>{EXAMPLES[selectedTopic].title}</h3>
-          <p>{EXAMPLES[selectedTopic].description}</p>
-          <pre>
-            <code>{EXAMPLES[selectedTopic].code}</code>
-          </pre>
-        </div>
+        {tabContent}
       </main>
     </div>
   );
