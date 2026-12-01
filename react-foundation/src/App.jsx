@@ -1,4 +1,4 @@
-import { CORE_CONCEPTS } from "./data";
+import { CORE_CONCEPTS, EXAMPLES } from "./data";
 import CoreConcept from "./components/CoreConcept";
 import Header from "./components/Header";
 import TabButton from "./components/TabButton";
@@ -38,10 +38,10 @@ function App() {
           </menu>
         </section>
         <div id="tab-content">
-          <h3>TITLE</h3>
-          <p>DESCRIPTION</p>
+          <h3>{EXAMPLES[selectedTopic].title}</h3>
+          <p>{EXAMPLES[selectedTopic].description}</p>
           <pre>
-            <code>CODE</code>
+            <code>{EXAMPLES[selectedTopic].code}</code>
           </pre>
         </div>
       </main>
