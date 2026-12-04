@@ -8,12 +8,7 @@ import { useState } from "react";
 function App() {
   const [selectedTopic, setSelectedTopic] = useState();
 
-  function handleClick(value) {
-    setSelectedTopic(value);
-    console.log(selectedTopic);
-  }
-
-  let tabContent = <p>PLease Choose A Topic...</p>;
+  let tabContent = <p>Please Choose A Topic..</p>;
 
   if (selectedTopic) {
     tabContent = (
@@ -25,6 +20,11 @@ function App() {
         </pre>
       </div>
     );
+  }
+
+  function handleClick(value) {
+    setSelectedTopic(value);
+    console.log(selectedTopic);
   }
 
   return (
